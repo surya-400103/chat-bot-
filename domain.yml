@@ -1,0 +1,102 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  - tell_time
+  - appreciation
+  - mood_happy
+  - mood_sad
+  - do_math
+  - get_weather
+  - inform_name
+
+entities:
+  - location
+
+responses:
+
+  utter_default:
+  - text: "I'm sorry, I didn't quite get that. Could you rephrase?"
+  - text: "Hmm, I'm not sure I understand. Want to try that another way?"
+  - text: "Can you say that again differently?"
+
+  utter_greet:
+  - text: "Hey! How are you?"
+  - text: "Hello! How can I help you today?"
+  - text: "Hi there! What can I do for you?"
+  - text: "Hey! Need anything?"
+
+  utter_greet_user:
+    - text: "Hey {name}! Nice to see you again. How can I help you today?"
+    - text: "Nice to meet you, {name}! How can I help you today?"
+
+  utter_cheer_up:
+  - text: "Here is something to cheer you up:"
+    image: "https://i.imgur.com/nGF1K8f.jpg"
+
+  utter_did_that_help:
+  - text: "Did that help you?"
+
+  utter_mood_happy:
+  - text: "That's great to hear! 😊"
+
+  utter_mood_sad:
+  - text: "I'm really sorry you're feeling this way. I'm here for you."
+
+  utter_goodbye:
+  - text: "Bye"   
+
+  utter_iamabot:
+  - text: "I am a bot, powered by Rasa."
+
+  utter_tell_time:
+  - text: "Let me check the time for you..."
+
+  utter_appreciation:
+  - text: "Glad to hear that! I'm here to help. 😊"
+  - text: "Glad I could help!"
+  - text: "You're welcome!"
+
+  utter_ask_location:
+  - text: "Which city do you want the weather for?"
+
+slots:
+  name:
+    type: text
+    mappings:
+      - type: from_text
+        intent: inform_name
+
+
+  location:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: location
+
+actions:
+  - action_tell_time
+  - utter_greet
+  - utter_default
+  - utter_mood_happy
+  - utter_mood_sad
+  - utter_iamabot
+  - utter_goodbye
+  - utter_appreciation
+  - utter_tell_time
+  - action_do_math
+  - action_get_weather
+  - action_custom_greet
+
+
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
